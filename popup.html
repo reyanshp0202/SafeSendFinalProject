@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SafeSend Link Guard</title>
+    <style>
+      body { width: 310px; margin: 0; padding: 18px; color: #101828; font-family: Arial, sans-serif; }
+      h1 { margin: 0 0 8px; color: #12355f; font-size: 20px; }
+      p { color: #475467; font-size: 13px; line-height: 1.4; }
+      input { box-sizing: border-box; width: 100%; padding: 10px; border: 1px solid #b8cceb; border-radius: 6px; }
+      button { width: 100%; margin-top: 10px; padding: 10px; border: 0; border-radius: 6px; background: #b42318; color: white; font-weight: 700; cursor: pointer; }
+      #result { min-height: 18px; margin: 10px 0 0; font-weight: 700; }
+    </style>
+  </head>
+  <body>
+    <h1>SafeSend Link Guard</h1>
+    <p>Paste a URL to test Chrome blocking directly.</p>
+    <input id="url" type="url" placeholder="https://example.com" autofocus>
+    <button id="block" type="button">Block domain</button>
+    <p id="result"></p>
+    <script src="popup.js"></script>
+  </body>
+</html>

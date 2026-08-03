@@ -1,0 +1,1823 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SafeSend</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #eef5ff;
+      color: #101828;
+    }
+
+    main {
+      width: min(1080px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 48px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 34px;
+      padding: 14px;
+      border: 1px solid #cbdffd;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.82);
+      box-shadow: 0 16px 40px rgba(35, 81, 143, 0.10);
+    }
+
+    .brand {
+      margin: 0;
+      color: #12355f;
+      font-size: 18px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .account-area {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      min-width: 180px;
+    }
+
+    .account-email {
+      margin: 0;
+      color: #344054;
+      font-size: 14px;
+      font-weight: 800;
+      max-width: 220px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .account-button,
+    .auth-secondary {
+      min-height: 40px;
+      padding: 0 14px;
+      border: 1px solid #c7d9f4;
+      border-radius: 8px;
+      background: white;
+      color: #23518f;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .auth-shell {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .auth-form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .auth-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .auth-message {
+      min-height: 22px;
+      margin: 0;
+      color: #b42318;
+      font-weight: 800;
+    }
+    .account-input {
+      background: #eef5ff;
+      color: #23518f;
+      font-weight: 800;
+    }
+
+    .trusted-panel {
+      display: grid;
+      gap: 16px;
+    }
+
+    .trusted-form {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: end;
+    }
+
+    .trusted-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .trusted-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px;
+      border: 1px solid #cbdffd;
+      border-radius: 8px;
+      background: #fbfdff;
+      color: #12355f;
+      font-weight: 800;
+    }
+
+    .trusted-remove {
+      width: 38px;
+      height: 38px;
+      border: 1px solid #f4b7b2;
+      border-radius: 8px;
+      background: #fff8f7;
+      color: #b42318;
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .tab {
+      min-height: 44px;
+      padding: 0 18px;
+      border: 1px solid #c7d9f4;
+      border-radius: 8px;
+      background: white;
+      color: #23518f;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .tab.active {
+      border-color: #23518f;
+      background: #23518f;
+      color: white;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .hero {
+      margin-bottom: 22px;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: #b23b3b;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      color: #0f172a;
+      font-size: clamp(38px, 6vw, 64px);
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+
+    .hero-copy {
+      max-width: 680px;
+      margin: 14px 0 0;
+      color: #475467;
+      font-size: 18px;
+      line-height: 1.5;
+    }
+
+    form {
+      display: grid;
+      gap: 16px;
+    }
+
+    .email-row,
+    .money-row,
+    .flow-grid,
+    .feature-grid,
+    .history-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 16px;
+      margin-bottom: 6px;
+    }
+
+    .card {
+      padding: 22px;
+      border: 1px solid #cbdffd;
+      border-radius: 8px;
+      background: white;
+      box-shadow: 0 16px 40px rgba(35, 81, 143, 0.10);
+    }
+
+    .send-card {
+      min-height: 186px;
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 24px;
+      color: #12355f;
+    }
+
+    h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      color: #12355f;
+    }
+
+    .detail-copy {
+      margin: 0;
+      color: #475467;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #344054;
+      font-weight: 800;
+    }
+
+    input {
+      width: 100%;
+      height: 52px;
+      padding: 0 14px;
+      border: 1px solid #b8cceb;
+      border-radius: 8px;
+      background: #fbfdff;
+      color: #101828;
+      font-size: 16px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #23518f;
+      box-shadow: 0 0 0 4px rgba(35, 81, 143, 0.14);
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .link-checker {
+      margin-top: 28px;
+    }
+
+    .checker-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .link-result {
+      min-height: 24px;
+      margin: 16px 0 0;
+      color: #475467;
+      font-weight: 800;
+      line-height: 1.5;
+    }
+
+    .link-result.blocked {
+      color: #b42318;
+    }
+
+    .link-result.safe {
+      color: #157347;
+    }
+
+    .extension-status {
+      margin: 12px 0 0;
+      color: #9a5b00;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .extension-status.connected {
+      color: #157347;
+    }
+
+    .blocked-link-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .blocked-link-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px;
+      border: 1px solid #f3c0bc;
+      border-radius: 8px;
+      background: #fffafa;
+    }
+
+    .blocked-link-item code {
+      overflow-wrap: anywhere;
+      color: #7a271a;
+    }
+
+    .unblock-link {
+      flex: 0 0 auto;
+      min-height: 38px;
+      padding: 0 12px;
+      border: 1px solid #b8cceb;
+      border-radius: 8px;
+      background: white;
+      color: #12355f;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    button.send {
+      min-height: 52px;
+      padding: 0 24px;
+      border: 0;
+      border-radius: 8px;
+      background: #23518f;
+      color: white;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 14px 28px rgba(35, 81, 143, 0.20);
+    }
+
+    button.manual-block {
+      min-height: 52px;
+      padding: 0 20px;
+      border: 1px solid #b42318;
+      border-radius: 8px;
+      background: white;
+      color: #b42318;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    #status {
+      min-height: 24px;
+      margin: 0;
+      color: #12355f;
+      font-weight: 900;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(15, 23, 42, 0.42);
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .popup {
+      position: relative;
+      width: min(420px, 100%);
+      padding: 28px;
+      border-radius: 8px;
+      background: white;
+      text-align: center;
+      box-shadow: 0 28px 80px rgba(15, 23, 42, 0.25);
+    }
+
+    .close-popup {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 30px;
+      height: 30px;
+      border: 0;
+      border-radius: 999px;
+      background: #eef5ff;
+      color: #12355f;
+      font-size: 20px;
+      line-height: 1;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .progress-ring {
+      width: 118px;
+      height: 118px;
+      margin: 0 auto 18px;
+      border-radius: 999px;
+      background: conic-gradient(#23518f var(--progress, 0%), #e6eefc 0);
+      display: grid;
+      place-items: center;
+    }
+
+    .progress-ring::after {
+      content: "";
+      width: 82px;
+      height: 82px;
+      border-radius: 999px;
+      background: white;
+    }
+
+    .popup-label {
+      margin: 0 0 8px;
+      color: #475467;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .popup-result {
+      margin: 0;
+      color: #0f172a;
+      font-size: 32px;
+      line-height: 1.1;
+      font-weight: 900;
+    }
+
+    .popup-note {
+      margin: 10px 0 0;
+      color: #475467;
+      font-size: 16px;
+      line-height: 1.4;
+      font-weight: 700;
+    }
+
+    .section-title {
+      margin: 28px 0 14px;
+      font-size: 30px;
+      color: #0f172a;
+    }
+
+    .card p {
+      margin: 0;
+      color: #475467;
+      font-size: 17px;
+      line-height: 1.5;
+    }
+
+    .step-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      margin-bottom: 14px;
+      border-radius: 999px;
+      background: #23518f;
+      color: white;
+      font-weight: 900;
+    }
+
+    .danger {
+      border-color: #f3c0bc;
+      background: #fffafa;
+    }
+
+    .danger .step-number {
+      background: #b23b3b;
+    }
+
+    .history-card {
+      display: grid;
+      gap: 10px;
+    }
+
+    .stat-card strong {
+      display: block;
+      color: #0f172a;
+      font-size: 34px;
+      line-height: 1;
+    }
+
+    .stat-card span {
+      display: block;
+      margin-top: 8px;
+      color: #475467;
+      font-weight: 800;
+    }
+
+    .history-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .status-pill {
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: #e7f8ef;
+      color: #176b4d;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .status-pill.pending,
+    .status-pill.paused {
+      background: #fff3dc;
+      color: #9a5b00;
+    }
+
+    .status-pill.disapproved {
+      background: #ffe7e5;
+      color: #b23b3b;
+    }
+
+    .risk-pill {
+      display: inline-block;
+      width: fit-content;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: #e6eefc;
+      color: #23518f;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .risk-pill.medium {
+      background: #fff3dc;
+      color: #9a5b00;
+    }
+
+    .risk-pill.high,
+    .risk-pill.critical {
+      background: #ffe7e5;
+      color: #b23b3b;
+    }
+
+    .delete-history {
+      width: 36px;
+      height: 36px;
+      border: 1px solid #ffd0cc;
+      border-radius: 8px;
+      background: #fffafa;
+      color: #b23b3b;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .history-meta {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+    }
+
+    .history-meta div {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 8px;
+      border-top: 1px solid #e5eefc;
+      color: #475467;
+      font-size: 15px;
+    }
+
+    .history-meta strong {
+      color: #12355f;
+      overflow-wrap: anywhere;
+      text-align: right;
+    }
+
+    .empty-history {
+      color: #475467;
+      font-size: 18px;
+      line-height: 1.5;
+    }
+
+    .confirm-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .cancel-delete,
+    .confirm-delete {
+      min-height: 46px;
+      padding: 0 20px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .cancel-delete {
+      border: 1px solid #cbdffd;
+      background: white;
+      color: #12355f;
+    }
+
+    .confirm-delete {
+      border: 0;
+      background: #b23b3b;
+      color: white;
+    }
+
+    @media (max-width: 760px) {
+      .topbar {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .brand {
+        text-align: center;
+      }
+
+      .tabs,
+      .tab {
+        width: 100%;
+      }
+
+      .email-row,
+      .money-row,
+      .flow-grid,
+      .feature-grid,
+      .history-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .actions,
+      .account-area,
+      .auth-actions,
+      .trusted-form {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      button.send {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="topbar">
+      <p class="brand">SafeSend</p>
+      <nav class="tabs" aria-label="Pages">
+        <button class="tab active" type="button" data-page="sendPage" data-hash="send">Send Money</button>
+        <button class="tab" type="button" data-page="transactionsPage" data-hash="transactions">Transactions</button>
+        <button class="tab" type="button" data-page="trustedPage" data-hash="trusted">Trusted Emails</button>
+        <button class="tab" type="button" data-page="infoPage" data-hash="about">About</button>
+      </nav>
+      <div class="account-area">
+        <p id="accountEmailLabel" class="account-email">Not logged in</p>
+        <button id="loginTopButton" class="account-button" type="button">Log in</button>
+        <button id="logoutButton" class="account-button" type="button" hidden>Log out</button>
+      </div>
+    </header>
+
+
+    <section id="authPage" class="page auth-page">
+      <div class="hero auth-shell">
+        <p class="eyebrow">Account Required</p>
+        <h1>Log in to send money.</h1>
+        <p class="hero-copy">Use an email and password to save your SafeSend account on this computer.</p>
+      </div>
+
+      <form id="authForm" class="card auth-form">
+        <div>
+          <label for="accountEmail">Account email</label>
+          <input id="accountEmail" name="accountEmail" type="email" autocomplete="email" required>
+        </div>
+        <div>
+          <label for="accountPassword">Password</label>
+          <input id="accountPassword" name="accountPassword" type="password" autocomplete="current-password" minlength="6" required>
+        </div>
+        <div class="auth-actions">
+          <button id="loginButton" class="send" type="submit">Log In</button>
+          <button id="signupButton" class="auth-secondary" type="button">Create Account</button>
+        </div>
+        <p id="authMessage" class="auth-message" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+    <section id="sendPage" class="page active">
+      <div class="hero">
+        <p class="eyebrow">Protected Transfer</p>
+        <h1>Send money with an AI scam check.</h1>
+      </div>
+
+      <form id="transferForm">
+        <section class="email-row" aria-label="Email details">
+          <div class="card">
+            <label for="accountSenderEmail">Account email</label>
+            <input id="accountSenderEmail" class="account-input" name="accountSenderEmail" type="email" value="Log in to send" readonly>
+          </div>
+
+          <div class="card">
+            <label for="userEmail">Guardian email</label>
+            <input id="userEmail" name="userEmail" type="email" value="reyanshp0202@gmail.com" required>
+          </div>
+
+          <div class="card">
+            <label for="senderName">Sender name</label>
+            <input id="senderName" name="senderName" type="text" required>
+          </div>
+        </section>
+
+        <section class="money-row" aria-label="Transfer details">
+          <div class="card send-card">
+            <h2>Sending</h2>
+            <label for="amount">Sending amount</label>
+            <input id="amount" name="amount" type="number" min="0" step="0.01" required>
+          </div>
+
+          <div class="card send-card">
+            <h2>Receiver</h2>
+            <label for="receiverEmail">Receiver email</label>
+            <input id="receiverEmail" name="receiverEmail" type="email" required>
+          </div>
+        </section>
+
+        <div class="actions">
+          <p id="status" role="status" aria-live="polite"></p>
+          <button class="send" type="submit">Send Money</button>
+        </div>
+      </form>
+
+      <section class="card link-checker" aria-labelledby="linkCheckerTitle">
+        <h2 id="linkCheckerTitle">Check a link</h2>
+        <p class="detail-copy">Paste any link before opening it. SafeSend checks for phishing patterns and blocks suspicious links.</p>
+        <label for="linkInput">Link</label>
+        <input id="linkInput" type="url" inputmode="url" placeholder="https://example.com/sign-in" autocomplete="off">
+        <div class="checker-actions">
+          <button id="checkLink" class="send" type="button">Check Link</button>
+          <button id="manualBlockLink" class="manual-block" type="button">Block This Link</button>
+          <span id="blockedLinkCount" aria-live="polite"></span>
+        </div>
+        <p id="linkCheckResult" class="link-result" role="status" aria-live="polite"></p>
+        <p id="extensionStatus" class="extension-status">Chrome blocking extension not connected.</p>
+        <div id="blockedLinkList" class="blocked-link-list" aria-live="polite"></div>
+      </section>
+    </section>
+
+
+    <section id="trustedPage" class="page">
+      <div class="hero">
+        <p class="eyebrow">Trusted Senders</p>
+        <h1>Trusted emails.</h1>
+        <p class="hero-copy">Accounts on this list can send money without guardian approval, no matter the amount.</p>
+      </div>
+
+      <section class="card trusted-panel">
+        <form id="trustedForm" class="trusted-form">
+          <div>
+            <label for="trustedEmailInput">Trusted account email</label>
+            <input id="trustedEmailInput" type="email" placeholder="person@example.com" autocomplete="off" required>
+          </div>
+          <button class="send" type="submit">Add</button>
+        </form>
+        <p id="trustedMessage" class="auth-message" role="status" aria-live="polite"></p>
+        <div id="trustedEmailList" class="trusted-list" aria-live="polite"></div>
+      </section>
+    </section>
+    <section id="infoPage" class="page">
+      <div class="hero">
+        <p class="eyebrow">How It Works</p>
+        <h1>About this scam prevention app.</h1>
+        <p class="hero-copy">
+          SafeSend AI scores each transfer's scam likelihood from 0-100 and pauses it for review at 50 or higher.
+        </p>
+      </div>
+
+      <h2 class="section-title">End-to-End Flow</h2>
+      <section class="flow-grid">
+        <div class="card">
+          <span class="step-number">1</span>
+          <h3>Enter transfer details</h3>
+          <p>The sender enters the guardian email, sender name, sending amount, and receiver email.</p>
+        </div>
+
+        <div class="card">
+          <span class="step-number">2</span>
+          <h3>Check the amount</h3>
+          <p>The app checks whether the transfer is small or risky. Anything over $200 needs review.</p>
+        </div>
+
+        <div class="card danger">
+          <span class="step-number">3</span>
+          <h3>Pause risky transfers</h3>
+          <p>If the amount is over $200, the transfer does not finish right away.</p>
+        </div>
+
+        <div class="card">
+          <span class="step-number">4</span>
+          <h3>Send user notification</h3>
+          <p>If AI scam likelihood reaches 50/100, the transfer is paused and an alarm sounds on the sender's device.</p>
+        </div>
+
+        <div class="card">
+          <span class="step-number">5</span>
+          <h3>Sender decides</h3>
+          <p>Approve lets the transfer continue. Cancel stops the transfer before money is sent.</p>
+        </div>
+
+        <div class="card">
+          <span class="step-number">6</span>
+          <h3>Show final result</h3>
+          <p>The app updates the screen so the user knows if the transfer was approved or canceled.</p>
+        </div>
+      </section>
+
+      <h2 class="section-title">Why It Helps</h2>
+      <section class="feature-grid">
+        <div class="card">
+          <h3>Stops pressure scams</h3>
+          <p>Scammers rush people into sending money. This app forces a pause for larger transfers.</p>
+        </div>
+
+        <div class="card">
+          <h3>Adds a trusted second check</h3>
+          <p>The sender can review a paused transfer before it leaves the account.</p>
+        </div>
+
+        <div class="card">
+          <h3>Clear approve or block choice</h3>
+          <p>The email provides two direct actions: Approve or Cancel.</p>
+        </div>
+
+        <div class="card">
+          <h3>Simple for the user</h3>
+          <p>The sender only fills out the transfer form. The safety check happens automatically.</p>
+        </div>
+      </section>
+    </section>
+
+    <section id="transactionsPage" class="page">
+      <div class="hero">
+        <p class="eyebrow">Risk Monitor</p>
+        <h1>Transactions</h1>
+        <p class="hero-copy">
+          Review transfer activity, AI scam likelihood, paused transfers, and transaction volume in one place.
+        </p>
+      </div>
+
+      <section class="stats-grid" aria-label="Transfer analytics">
+        <div class="card stat-card">
+          <strong id="totalTransfers">0</strong>
+          <span>Total transfers</span>
+        </div>
+        <div class="card stat-card">
+          <strong id="pendingTransfers">0</strong>
+          <span>Pending review</span>
+        </div>
+        <div class="card stat-card">
+          <strong id="approvedTransfers">0</strong>
+          <span>Approved</span>
+        </div>
+        <div class="card stat-card">
+          <strong id="canceledTransfers">0</strong>
+          <span>Canceled</span>
+        </div>
+        <div class="card stat-card">
+          <strong id="suspiciousTransfers">0</strong>
+          <span>Suspicious transfers</span>
+        </div>
+        <div class="card stat-card">
+          <strong id="totalVolume">$0</strong>
+          <span>Total volume</span>
+        </div>
+      </section>
+
+      <h2 class="section-title">Recent Activity</h2>
+      <section id="historyList" class="history-grid" aria-label="Transaction history"></section>
+    </section>
+  </main>
+
+  <div id="resultModal" class="modal" aria-hidden="true">
+    <div class="popup" role="dialog" aria-modal="true" aria-labelledby="popupResult">
+      <button id="closePopup" class="close-popup" type="button" aria-label="Close popup">&times;</button>
+      <div id="progressRing" class="progress-ring"></div>
+      <p id="popupLabel" class="popup-label">Processing</p>
+      <p id="popupResult" class="popup-result">Checking transfer</p>
+      <p id="popupNote" class="popup-note"></p>
+    </div>
+  </div>
+
+  <div id="deleteModal" class="modal" aria-hidden="true">
+    <div class="popup" role="dialog" aria-modal="true" aria-labelledby="deleteTitle">
+      <h2 id="deleteTitle">Are you sure you want to delete?</h2>
+      <p class="popup-note">This transaction will be removed from history.</p>
+      <div class="confirm-actions">
+        <button id="cancelDelete" class="cancel-delete" type="button">Cancel</button>
+        <button id="confirmDelete" class="confirm-delete" type="button">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll(".tab");
+    const pages = document.querySelectorAll(".page");
+    const form = document.querySelector("#transferForm");
+    const status = document.querySelector("#status");
+    const modal = document.querySelector("#resultModal");
+    const progressRing = document.querySelector("#progressRing");
+    const popupLabel = document.querySelector("#popupLabel");
+    const popupResult = document.querySelector("#popupResult");
+    const popupNote = document.querySelector("#popupNote");
+    const closePopup = document.querySelector("#closePopup");
+    const historyList = document.querySelector("#historyList");
+    const transactionHistory = JSON.parse(localStorage.getItem("transactionHistory") || "[]");
+    const deleteModal = document.querySelector("#deleteModal");
+    const cancelDelete = document.querySelector("#cancelDelete");
+    const confirmDelete = document.querySelector("#confirmDelete");
+    const totalTransfers = document.querySelector("#totalTransfers");
+    const pendingTransfers = document.querySelector("#pendingTransfers");
+    const approvedTransfers = document.querySelector("#approvedTransfers");
+    const canceledTransfers = document.querySelector("#canceledTransfers");
+    const suspiciousTransfers = document.querySelector("#suspiciousTransfers");
+    const totalVolume = document.querySelector("#totalVolume");
+    const linkInput = document.querySelector("#linkInput");
+    const checkLink = document.querySelector("#checkLink");
+    const manualBlockLink = document.querySelector("#manualBlockLink");
+    const linkCheckResult = document.querySelector("#linkCheckResult");
+    const blockedLinkCount = document.querySelector("#blockedLinkCount");
+    const blockedLinkList = document.querySelector("#blockedLinkList");
+    const extensionStatus = document.querySelector("#extensionStatus");
+    const authForm = document.querySelector("#authForm");
+    const accountEmail = document.querySelector("#accountEmail");
+    const accountPassword = document.querySelector("#accountPassword");
+    const signupButton = document.querySelector("#signupButton");
+    const loginTopButton = document.querySelector("#loginTopButton");
+    const logoutButton = document.querySelector("#logoutButton");
+    const authMessage = document.querySelector("#authMessage");
+    const accountEmailLabel = document.querySelector("#accountEmailLabel");
+    const accountSenderEmail = document.querySelector("#accountSenderEmail");
+    const trustedForm = document.querySelector("#trustedForm");
+    const trustedEmailInput = document.querySelector("#trustedEmailInput");
+    const trustedMessage = document.querySelector("#trustedMessage");
+    const trustedEmailList = document.querySelector("#trustedEmailList");
+    const blockedLinks = JSON.parse(localStorage.getItem("blockedLinks") || localStorage.getItem("blockedBankLinks") || "[]");
+    let deleteIndex = null;
+    let scamAlarmAudio = null;
+    let chromeExtensionConnected = false;
+    let authToken = localStorage.getItem("safesendAuthToken") || "";
+    let currentUser = JSON.parse(localStorage.getItem("safesendUser") || "null");
+    let trustedEmails = [];
+
+    function markChromeExtensionConnected() {
+      chromeExtensionConnected = true;
+      extensionStatus.className = "extension-status connected";
+      extensionStatus.textContent = "SafeSend Chrome Link Guard connected - Chrome blocks flagged domains.";
+    }
+
+    window.addEventListener("safesend:extension-ready", markChromeExtensionConnected);
+    if (document.documentElement.dataset.safesendExtension === "connected") {
+      markChromeExtensionConnected();
+    }
+
+    window.addEventListener("safesend:extension-rule-result", (event) => {
+      const result = event.detail || {};
+      if (result.type === "block-domain" && result.ok) {
+        extensionStatus.className = "extension-status connected";
+        extensionStatus.textContent = "Chrome block rule active for this domain.";
+      } else if (result.type === "unblock-domain" && result.ok) {
+        extensionStatus.className = "extension-status connected";
+        extensionStatus.textContent = "Chrome block rule removed for this domain.";
+      } else if (!result.ok) {
+        extensionStatus.className = "extension-status";
+        extensionStatus.textContent = `Chrome could not apply the rule: ${result.error || "extension not connected"}`;
+      }
+    });
+
+
+    function authHeaders() {
+      return authToken ? { Authorization: `Bearer ${authToken}` } : {};
+    }
+
+    function setAuth(token, user) {
+      authToken = token;
+      currentUser = user;
+      localStorage.setItem("safesendAuthToken", token);
+      localStorage.setItem("safesendUser", JSON.stringify(user));
+      updateAuthUi();
+    }
+
+    function clearAuth() {
+      authToken = "";
+      currentUser = null;
+      localStorage.removeItem("safesendAuthToken");
+      localStorage.removeItem("safesendUser");
+      updateAuthUi();
+      showPage("authPage");
+    }
+
+    function updateAuthUi() {
+      const loggedIn = Boolean(authToken && currentUser);
+      accountEmailLabel.textContent = loggedIn ? currentUser.email : "Not logged in";
+      accountSenderEmail.value = loggedIn ? currentUser.email : "Log in to send";
+      loginTopButton.hidden = loggedIn;
+      logoutButton.hidden = !loggedIn;
+      tabs.forEach((tab) => { tab.hidden = !loggedIn; });
+    }
+
+    async function submitAuth(mode) {
+      authMessage.textContent = "";
+      const email = accountEmail.value.trim();
+      const password = accountPassword.value;
+
+      try {
+        const response = await fetch(`/api/${mode}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password })
+        });
+
+        const result = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+          throw new Error(result.error || "Account request failed");
+        }
+
+        setAuth(result.token, result.user);
+        accountPassword.value = "";
+        showPage("sendPage");
+      } catch (error) {
+        authMessage.textContent = error.message;
+      }
+    }
+
+
+    function renderTrustedEmails() {
+      if (!trustedEmails.length) {
+        trustedEmailList.innerHTML = '<div class="trusted-item">No trusted emails yet.</div>';
+        return;
+      }
+
+      trustedEmailList.innerHTML = trustedEmails.map((email) => `
+        <div class="trusted-item">
+          <span>${email}</span>
+          <button class="trusted-remove" type="button" data-email="${email}" aria-label="Remove ${email}" title="Remove trusted email">&#128465;</button>
+        </div>
+      `).join("");
+    }
+
+    async function loadTrustedEmails() {
+      try {
+        const response = await fetch("/api/trusted-emails");
+        const result = await response.json();
+        trustedEmails = result.trustedEmails || [];
+        renderTrustedEmails();
+      } catch (error) {
+        trustedMessage.textContent = "Could not load trusted emails.";
+      }
+    }
+
+    async function addTrustedEmail(email) {
+      if (!authToken) {
+        trustedMessage.textContent = "Log in before changing trusted emails.";
+        showPage("authPage");
+        return;
+      }
+
+      try {
+        const response = await fetch("/api/trusted-emails", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            ...authHeaders()
+          },
+          body: JSON.stringify({ email })
+        });
+        const result = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+          throw new Error(result.error || "Could not add trusted email");
+        }
+
+        trustedEmails = result.trustedEmails || [];
+        trustedEmailInput.value = "";
+        trustedMessage.textContent = "Trusted email saved.";
+        renderTrustedEmails();
+      } catch (error) {
+        trustedMessage.textContent = error.message;
+      }
+    }
+
+    async function removeTrustedEmail(email) {
+      if (!authToken) {
+        trustedMessage.textContent = "Log in before changing trusted emails.";
+        showPage("authPage");
+        return;
+      }
+
+      try {
+        const response = await fetch(`/api/trusted-emails?email=${encodeURIComponent(email)}`, {
+          method: "DELETE",
+          headers: authHeaders()
+        });
+        const result = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+          throw new Error(result.error || "Could not remove trusted email");
+        }
+
+        trustedEmails = result.trustedEmails || [];
+        trustedMessage.textContent = "Trusted email removed.";
+        renderTrustedEmails();
+      } catch (error) {
+        trustedMessage.textContent = error.message;
+      }
+    }
+    async function restoreSession() {
+      updateAuthUi();
+
+      if (!authToken) {
+        showPage("authPage", false);
+        return;
+      }
+
+      try {
+        const response = await fetch("/api/me", {
+          headers: authHeaders()
+        });
+
+        if (!response.ok) {
+          throw new Error("Session expired");
+        }
+
+        const result = await response.json();
+        currentUser = result.user;
+        localStorage.setItem("safesendUser", JSON.stringify(currentUser));
+        updateAuthUi();
+      } catch (error) {
+        clearAuth();
+      }
+    }
+    function prepareDeviceAlerts() {
+      if ("Notification" in window && Notification.permission === "default") {
+        Notification.requestPermission().catch(() => {});
+      }
+
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext || scamAlarmAudio) return;
+
+      try {
+        scamAlarmAudio = new AudioContext();
+        scamAlarmAudio.resume().catch(() => {});
+      } catch (error) {
+        console.warn("Could not prepare the scam alarm.", error);
+      }
+    }
+
+    function playScamAlarm() {
+      if (navigator.vibrate) {
+        navigator.vibrate([220, 110, 220, 110, 420]);
+      }
+
+      if (!scamAlarmAudio) return;
+
+      try {
+        const oscillator = scamAlarmAudio.createOscillator();
+        const gain = scamAlarmAudio.createGain();
+        oscillator.type = "square";
+        oscillator.connect(gain);
+        gain.connect(scamAlarmAudio.destination);
+        oscillator.start();
+        gain.gain.setValueAtTime(0.12, scamAlarmAudio.currentTime);
+        gain.gain.setValueAtTime(0, scamAlarmAudio.currentTime + 0.18);
+        gain.gain.setValueAtTime(0.12, scamAlarmAudio.currentTime + 0.28);
+        gain.gain.setValueAtTime(0, scamAlarmAudio.currentTime + 0.5);
+        oscillator.stop(scamAlarmAudio.currentTime + 0.52);
+      } catch (error) {
+        console.warn("Could not play the scam alarm.", error);
+      }
+    }
+
+    function showScamDeviceAlert(risk) {
+      playScamAlarm();
+      if ("Notification" in window && Notification.permission === "granted") {
+        new Notification("SafeSend: transfer paused", {
+          body: `Possible scam detected - likelihood ${risk.score}/100. Review the paused transfer.`,
+          tag: "safesend-scam-alert",
+          requireInteraction: true
+        });
+      }
+    }
+
+    function renderBlockedLinkCount() {
+      blockedLinkCount.textContent = blockedLinks.length
+        ? `${blockedLinks.length} suspicious link${blockedLinks.length === 1 ? "" : "s"} blocked on this device`
+        : "";
+      blockedLinkList.innerHTML = blockedLinks.map((item, index) => `
+        <div class="blocked-link-item">
+          <code>${escapeLinkText(item.url)}</code>
+          <button class="unblock-link" type="button" data-index="${index}">Unblock</button>
+        </div>
+      `).join("");
+    }
+
+    function escapeLinkText(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function analyzeLink(value) {
+      const alerts = [];
+      let score = 0;
+      let parsed;
+      const original = value.trim();
+
+      try {
+        parsed = new URL(/^https?:\/\//i.test(original) ? original : `https://${original}`);
+      } catch (error) {
+        return { score: 100, alerts: ["This is not a valid web link."], host: "invalid link" };
+      }
+
+      const host = parsed.hostname.toLowerCase();
+      const visualHost = host
+        .replaceAll("-", "")
+        .replaceAll("1", "l")
+        .replaceAll("0", "o")
+        .replaceAll("rn", "m");
+      const knownDomains = [
+        "bankofamerica.com", "chase.com", "wellsfargo.com", "citi.com", "usbank.com",
+        "capitalone.com", "pnc.com", "truist.com", "td.com", "discover.com", "paypal.com",
+        "amazon.com", "apple.com", "microsoft.com", "google.com", "facebook.com", "netflix.com"
+      ];
+      const brandWords = ["bankofamerica", "chase", "wellsfargo", "citi", "usbank", "capitalone", "pnc", "truist", "discover", "paypal", "amazon", "apple", "microsoft", "google", "facebook", "netflix"];
+      const isKnownDomain = knownDomains.some((domain) => host === domain || host.endsWith(`.${domain}`));
+
+      if (parsed.protocol !== "https:") {
+        score += 35;
+        alerts.push("The link does not use secure HTTPS.");
+      }
+      if (host.includes("xn--")) {
+        score += 45;
+        alerts.push("The domain uses encoded characters that can imitate a real bank name.");
+      }
+      if (/^(\d{1,3}\.){3}\d{1,3}$/.test(host)) {
+        score += 45;
+        alerts.push("The link uses an IP address instead of a recognizable domain.");
+      }
+      if (original.includes("@")) {
+        score += 35;
+        alerts.push("The link contains an @ symbol, which can hide its true destination.");
+      }
+      if (host.split(".").length > 4) {
+        score += 15;
+        alerts.push("The link has an unusually deep subdomain.");
+      }
+      if (/(bit\.ly|tinyurl\.com|t\.co|goo\.gl|is\.gd)$/i.test(host)) {
+        score += 40;
+        alerts.push("Shortened links can hide the destination.");
+      }
+      if (/(\.zip|\.top|\.xyz|\.click|\.link|\.gq|\.tk|\.ml)$/i.test(host)) {
+        score += 25;
+        alerts.push("The link uses a high-risk top-level domain.");
+      }
+      if ((host.match(/-/g) || []).length >= 2) {
+        score += 15;
+        alerts.push("The domain contains multiple hyphens, a common phishing pattern.");
+      }
+      if (parsed.search.length > 100) {
+        score += 15;
+        alerts.push("The link contains an unusually long tracking query.");
+      }
+      if (/(verify|secure|signin|login|update|unlock|alert|support|password)/i.test(`${host}${parsed.pathname}`)) {
+        score += 15;
+        alerts.push("The link uses urgent sign-in or account-warning language.");
+      }
+      if (!isKnownDomain && brandWords.some((brand) => host.replaceAll("-", "").includes(brand))) {
+        score += 55;
+        alerts.push("The domain imitates a known brand but is not its official domain.");
+      }
+      if (!isKnownDomain && brandWords.some((brand) => visualHost.includes(brand))) {
+        score += 55;
+        alerts.push("The domain looks like a brand typo or character-substitution attack.");
+      }
+      if (!isKnownDomain && /bank|creditunion|financial/i.test(host)) {
+        score += 25;
+        alerts.push("This bank-related domain is not on the local official-bank list.");
+      }
+
+      return { score: Math.min(score, 100), alerts, host };
+    }
+
+    function confirmExtensionRule(eventName, resultType, url) {
+      return new Promise((resolve) => {
+        const timeout = setTimeout(() => {
+          window.removeEventListener("safesend:extension-rule-result", handler);
+          resolve({ ok: false, error: "no response from the SafeSend Link Guard extension" });
+        }, 1500);
+
+        function handler(event) {
+          const detail = event.detail || {};
+          if (detail.type !== resultType) return;
+          clearTimeout(timeout);
+          window.removeEventListener("safesend:extension-rule-result", handler);
+          resolve(detail);
+        }
+
+        window.addEventListener("safesend:extension-rule-result", handler);
+        window.dispatchEvent(new CustomEvent(eventName, { detail: { url } }));
+      });
+    }
+
+    async function blockLinkOnThisDevice(url, score) {
+      if (!blockedLinks.some((item) => item.url === url)) {
+        blockedLinks.unshift({ url, score, blockedAt: new Date().toISOString() });
+        localStorage.setItem("blockedLinks", JSON.stringify(blockedLinks));
+        renderBlockedLinkCount();
+      }
+      showScamDeviceAlert({ score });
+      if (!chromeExtensionConnected) {
+        return { ok: false, error: "extension not connected" };
+      }
+      return confirmExtensionRule("safesend:block-link", "block-domain", url);
+    }
+
+    checkLink.addEventListener("click", async () => {
+      prepareDeviceAlerts();
+      const value = linkInput.value.trim();
+
+      if (!value) {
+        linkCheckResult.className = "link-result blocked";
+        linkCheckResult.textContent = "Paste a link first.";
+        return;
+      }
+
+      const result = analyzeLink(value);
+      const normalizedUrl = /^https?:\/\//i.test(value) ? value : `https://${value}`;
+
+      try {
+        const response = await fetch("/api/check-link", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ url: normalizedUrl })
+        });
+        if (response.ok) {
+          const reputation = await response.json();
+          if (reputation.available && reputation.matches.length) {
+            result.score = 100;
+            result.alerts.unshift("Google Safe Browsing identified this URL as unsafe.");
+          } else if (reputation.available) {
+            result.alerts.push("Google Safe Browsing found no known threat listing.");
+          }
+        }
+      } catch (error) {
+        console.warn("URL reputation lookup unavailable; using local checks.", error);
+      }
+      const blocked = result.score >= 50;
+      const reasons = result.alerts.length ? ` ${result.alerts.join(" ")}` : " No common phishing patterns were found.";
+
+      if (blocked) {
+        linkCheckResult.className = "link-result blocked";
+        linkCheckResult.textContent = `Blocked: ${result.score}/100 scam likelihood for ${result.host}.${reasons} Confirming with Chrome...`;
+        const confirmation = await blockLinkOnThisDevice(normalizedUrl, result.score);
+        linkCheckResult.textContent = confirmation.ok
+          ? `Blocked: ${result.score}/100 scam likelihood for ${result.host}.${reasons} Chrome is now blocking this domain.`
+          : `Blocked: ${result.score}/100 scam likelihood for ${result.host}.${reasons} Warning: Chrome did NOT confirm the block (${confirmation.error}). Reload this page and make sure SafeSend Link Guard is installed and enabled.`;
+        return;
+      }
+
+      linkCheckResult.className = "link-result safe";
+      linkCheckResult.textContent = `No block applied: ${result.score}/100 scam likelihood for ${result.host}.${reasons}`;
+    });
+
+    manualBlockLink.addEventListener("click", async () => {
+      prepareDeviceAlerts();
+      const value = linkInput.value.trim();
+      const result = analyzeLink(value);
+      if (!value || result.host === "invalid link") {
+        linkCheckResult.className = "link-result blocked";
+        linkCheckResult.textContent = "Paste a valid link before blocking it.";
+        return;
+      }
+
+      const normalizedUrl = /^https?:\/\//i.test(value) ? value : `https://${value}`;
+      linkCheckResult.className = "link-result blocked";
+      linkCheckResult.textContent = `Blocking ${result.host}...`;
+      const confirmation = await blockLinkOnThisDevice(normalizedUrl, Math.max(result.score, 50));
+      linkCheckResult.textContent = confirmation.ok
+        ? `Manually blocked ${result.host}. Chrome is now blocking this domain.`
+        : `Saved ${result.host} to your blocked list, but Chrome did NOT confirm the block (${confirmation.error}). Reload this page and make sure SafeSend Link Guard is installed and enabled.`;
+    });
+
+    blockedLinkList.addEventListener("click", (event) => {
+      const button = event.target.closest(".unblock-link");
+      if (!button) return;
+
+      const index = Number(button.dataset.index);
+      const unblockedLink = blockedLinks[index];
+      blockedLinks.splice(index, 1);
+      localStorage.setItem("blockedLinks", JSON.stringify(blockedLinks));
+      window.dispatchEvent(new CustomEvent("safesend:unblock-link", { detail: { url: unblockedLink?.url || "" } }));
+      renderBlockedLinkCount();
+      linkCheckResult.className = "link-result safe";
+      linkCheckResult.textContent = "Link unblocked on this device.";
+    });
+
+    renderBlockedLinkCount();
+
+    function saveHistory() {
+      localStorage.setItem("transactionHistory", JSON.stringify(transactionHistory));
+    }
+
+    function updateTransactionStatus(id, statusText) {
+      const transaction = transactionHistory.find((item) => item.id === id);
+
+      if (!transaction) {
+        return;
+      }
+
+      transaction.status = statusText;
+      saveHistory();
+      renderHistory();
+    }
+
+    function watchUserDecision(id) {
+      if (!id) {
+        return;
+      }
+
+      const watcher = setInterval(async () => {
+        try {
+          const response = await fetch(`/api/status?id=${encodeURIComponent(id)}`);
+
+          if (!response.ok) {
+            return;
+          }
+
+          const result = await response.json();
+
+          if (result.status === "approved") {
+            clearInterval(watcher);
+            updateTransactionStatus(id, "Approved");
+            loadDashboard();
+            popupLabel.textContent = "Complete";
+            popupResult.textContent = "Transaction approved";
+            popupNote.textContent = "You approved the transfer.";
+            status.textContent = "Transaction approved";
+          }
+
+          if (result.status === "canceled") {
+            clearInterval(watcher);
+            updateTransactionStatus(id, "Canceled");
+            loadDashboard();
+            popupLabel.textContent = "Canceled";
+            popupResult.textContent = "Transaction canceled";
+            popupNote.textContent = "You canceled the transfer.";
+            status.textContent = "Transaction canceled";
+          }
+
+        } catch (error) {
+          console.error(error);
+        }
+      }, 2000);
+    }
+
+    async function loadDashboard() {
+      const analytics = transactionHistory.reduce((totals, item) => {
+        const itemStatus = item.status || (Number(item.amount) >= 1000 ? "Pending" : "Approved");
+        const amount = Number(item.amount) || 0;
+
+        totals.total += 1;
+        totals.totalVolume += amount;
+
+        if (itemStatus === "Pending" || itemStatus === "Paused") totals.pending += 1;
+        if (itemStatus === "Approved") totals.approved += 1;
+        if (itemStatus === "Canceled") totals.canceled += 1;
+        if ((item.risk?.score || 0) >= 30) totals.suspicious += 1;
+
+        return totals;
+      }, {
+        total: 0,
+        pending: 0,
+        approved: 0,
+        canceled: 0,
+        suspicious: 0,
+        totalVolume: 0
+      });
+
+      totalTransfers.textContent = analytics.total;
+      pendingTransfers.textContent = analytics.pending;
+      approvedTransfers.textContent = analytics.approved;
+      canceledTransfers.textContent = analytics.canceled;
+      suspiciousTransfers.textContent = analytics.suspicious;
+      totalVolume.textContent = `$${analytics.totalVolume.toLocaleString()}`;
+    }
+
+    function cleanSavedHistory() {
+      let changed = false;
+
+      transactionHistory.forEach((item) => {
+        if (typeof item.status === "string" && /[^\x00-\x7F]/.test(item.status)) {
+          item.status = Number(item.amount) >= 1000 ? "Paused" : "Approved";
+          changed = true;
+        }
+
+        if (item.risk?.alerts) {
+          const cleanAlerts = item.risk.alerts.filter((alert) => !/[^\x00-\x7F]/.test(alert));
+          if (cleanAlerts.length !== item.risk.alerts.length) {
+            item.risk.alerts = cleanAlerts;
+            changed = true;
+          }
+        }
+      });
+
+      if (changed) {
+        saveHistory();
+      }
+    }
+    function renderHistory() {
+      if (transactionHistory.length === 0) {
+        historyList.innerHTML = '<div class="card empty-history">No transactions yet.</div>';
+        return;
+      }
+
+      historyList.innerHTML = transactionHistory.map((item, index) => {
+        const itemStatus = item.status || (Number(item.amount) >= 1000 ? "Pending" : "Approved");
+        const statusClass = itemStatus === "Pending" || itemStatus === "Paused"
+          ? itemStatus.toLowerCase()
+          : itemStatus === "Disapproved" || itemStatus === "Canceled"
+            ? "disapproved"
+            : "";
+        const risk = item.risk || { level: "Low", score: 0, alerts: [] };
+        const riskClass = risk.level.toLowerCase();
+
+        return `
+        <article class="card history-card">
+          <div class="history-title">
+            <h3>${itemStatus}</h3>
+            <button class="delete-history" type="button" data-index="${index}" aria-label="Delete transaction" title="Delete transaction">&#128465;</button>
+          </div>
+          <span class="status-pill ${statusClass}">$${item.amount}</span>
+          <span class="risk-pill ${riskClass}">AI scam likelihood: ${risk.score}/100 (${risk.level})</span>
+          <div class="history-meta">
+            ${item.senderName ? `<div><span>Sender name</span><strong>${item.senderName}</strong></div>` : ""}
+            ${item.receiverEmail ? `<div><span>Receiver email</span><strong>${item.receiverEmail}</strong></div>` : ""}
+            ${item.accountEmail ? `<div><span>Account</span><strong>${item.accountEmail}</strong></div>` : ""}
+            ${item.trustedSender ? `<div><span>Trusted sender</span><strong>Approval skipped</strong></div>` : ""}
+            <div><span>Guardian email</span><strong>${item.email}</strong></div>
+            ${risk.alerts.length ? `<div><span>Risk reason</span><strong>${risk.alerts.join("; ")}</strong></div>` : ""}
+            <div><span>Date</span><strong>${item.date}</strong></div>
+            <div><span>Time</span><strong>${item.time}</strong></div>
+          </div>
+        </article>
+      `;
+      }).join("");
+    }
+
+    historyList.addEventListener("click", (event) => {
+      const deleteButton = event.target.closest(".delete-history");
+
+      if (!deleteButton) {
+        return;
+      }
+
+      deleteIndex = Number(deleteButton.dataset.index);
+      deleteModal.classList.add("open");
+      deleteModal.setAttribute("aria-hidden", "false");
+    });
+
+    function showPage(pageId, updateHash = true) {
+      const tab = document.querySelector(`[data-page="${pageId}"]`);
+      const page = document.querySelector(`#${pageId}`);
+
+      tabs.forEach((item) => item.classList.remove("active"));
+      pages.forEach((item) => item.classList.remove("active"));
+
+      if (tab) {
+        tab.classList.add("active");
+      }
+
+      if (page) {
+        page.classList.add("active");
+      }
+
+      if (updateHash && tab) {
+        window.history.replaceState(null, "", `#${tab.dataset.hash}`);
+      }
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        if (!authToken || !currentUser) {
+          showPage("authPage");
+          return;
+        }
+        showPage(tab.dataset.page);
+      });
+    });
+
+    authForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      submitAuth("login");
+    });
+
+    signupButton.addEventListener("click", () => submitAuth("signup"));
+    loginTopButton.addEventListener("click", () => showPage("authPage"));
+    logoutButton.addEventListener("click", clearAuth);
+
+    trustedForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      addTrustedEmail(trustedEmailInput.value.trim());
+    });
+
+    trustedEmailList.addEventListener("click", (event) => {
+      const removeButton = event.target.closest(".trusted-remove");
+      if (removeButton) {
+        removeTrustedEmail(removeButton.dataset.email);
+      }
+    });
+
+    const startingPage = {
+      "#about": "infoPage",
+      "#dashboard": "transactionsPage",
+      "#history": "transactionsPage",
+      "#transactions": "transactionsPage",
+      "#trusted": "trustedPage",
+      "#send": "sendPage"
+    }[window.location.hash] || "sendPage";
+
+    showPage(authToken ? startingPage : "authPage", false);
+    restoreSession();
+    loadTrustedEmails();
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!authToken || !currentUser) {
+        status.textContent = "Log in before sending money.";
+        showPage("authPage");
+        return;
+      }
+
+      prepareDeviceAlerts();
+      const amount = Number(document.querySelector("#amount").value);
+      const userEmail = document.querySelector("#userEmail").value;
+      const senderName = document.querySelector("#senderName").value;
+      const receiverEmail = document.querySelector("#receiverEmail").value;
+      const now = new Date();
+      let approvalId = "";
+      let risk = { level: "Low", score: 0, alerts: [] };
+
+      status.textContent = "";
+      popupLabel.textContent = "Processing";
+      popupResult.textContent = "Checking transfer";
+      popupNote.textContent = "";
+      progressRing.style.setProperty("--progress", "0%");
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+
+      try {
+        if (window.location.port !== "3000") {
+          throw new Error("Open http://localhost:3000 instead of Go Live.");
+        }
+
+        const response = await fetch("/api/send-transfer", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            ...authHeaders()
+          },
+          body: JSON.stringify({
+            userEmail,
+            accountEmail: currentUser.email,
+            senderName,
+            receiverEmail,
+            amount
+          })
+        });
+
+        if (!response.ok) {
+          const error = await response.json().catch(() => ({ detail: "Transfer check failed" }));
+          throw new Error(error.detail || error.error || "Transfer check failed");
+        }
+
+        const result = await response.json();
+        approvalId = result.id;
+        risk = result.risk || risk;
+        const needsApproval = result.paused === true;
+        const emailSent = result.emailSent === true;
+        const emailError = result.emailError || "";
+        const finalMessage = needsApproval ? "Transfer paused" : (result.trustedSender ? "Trusted transfer approved" : "Transaction approved");
+
+        if (needsApproval) {
+          showScamDeviceAlert(risk);
+        }
+
+        transactionHistory.unshift({
+          id: approvalId,
+          amount: amount.toFixed(2),
+          email: userEmail,
+          senderName,
+          receiverEmail,
+          accountEmail: result.accountEmail || currentUser.email,
+          trustedSender: result.trustedSender === true,
+          risk,
+          status: needsApproval ? "Paused" : "Approved",
+          date: now.toLocaleDateString(),
+          time: now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+        });
+        saveHistory();
+        cleanSavedHistory();
+        renderHistory();
+        loadDashboard();
+
+        let progress = 0;
+        const timer = setInterval(() => {
+          progress += 4;
+          progressRing.style.setProperty("--progress", `${progress}%`);
+
+          if (progress >= 100) {
+            clearInterval(timer);
+            popupLabel.textContent = needsApproval ? "Paused for review" : "Complete";
+            popupResult.textContent = finalMessage;
+            popupNote.textContent = needsApproval
+              ? `SafeSend AI detected a ${risk.score}/100 scam likelihood. ${emailSent ? "Email sent to guardian." : `Email not sent: ${emailError || "check Gmail settings"}`}`
+              : `SafeSend AI scam likelihood: ${risk.score}/100.`;
+            status.textContent = finalMessage;
+
+            if (needsApproval) {
+              watchUserDecision(approvalId);
+            }
+          }
+        }, 35);
+      } catch (error) {
+        popupLabel.textContent = "Server error";
+        popupResult.textContent = "Could not check transfer";
+        popupNote.textContent = error.message;
+        status.textContent = popupResult.textContent;
+      }
+    });
+
+    closePopup.addEventListener("click", () => {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+    });
+
+    cancelDelete.addEventListener("click", () => {
+      deleteIndex = null;
+      deleteModal.classList.remove("open");
+      deleteModal.setAttribute("aria-hidden", "true");
+    });
+
+    confirmDelete.addEventListener("click", async () => {
+      if (deleteIndex !== null) {
+        const transaction = transactionHistory[deleteIndex];
+
+        if (transaction?.id) {
+          await fetch(`/api/transactions?id=${encodeURIComponent(transaction.id)}`, {
+            method: "DELETE"
+          }).catch(() => {});
+        }
+
+        transactionHistory.splice(deleteIndex, 1);
+        saveHistory();
+        cleanSavedHistory();
+        renderHistory();
+        loadDashboard();
+      }
+
+      deleteIndex = null;
+      deleteModal.classList.remove("open");
+      deleteModal.setAttribute("aria-hidden", "true");
+    });
+
+    cleanSavedHistory();
+
+    renderHistory();
+    loadDashboard();
+    setInterval(loadDashboard, 5000);
+  </script>
+</body>
+</html>

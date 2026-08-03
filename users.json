@@ -1,0 +1,11 @@
+[
+  {
+    "id": "39bc71f2-b64d-4c58-bcf6-b46a202366a9",
+    "email": "reyanshp0202@gmail.com",
+    "salt": "c9ddd9a5a50228605297a230353d2cfe",
+    "passwordHash": "640be7463b715096271919eafe9b56f1ac9749818f9977948dde69893b4524bfc3c1e3192fabbd695521cafd1caa79be6a18632e913a028434b18a493e13dc2e",
+    "createdAt": "2026-08-03T00:24:45.230Z",
+    "sessionToken": "3f3b35d5-d0db-40ab-82f0-98b290e99adf",
+    "lastLoginAt": "2026-08-03T00:39:18.163Z"
+  }
+]

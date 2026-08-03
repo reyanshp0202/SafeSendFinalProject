@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "SafeSend Link Guard",
+  "version": "1.0.0",
+  "description": "Blocks domains marked as suspicious by SafeSend.",
+  "permissions": ["declarativeNetRequest", "storage"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "SafeSend Link Guard",
+    "default_popup": "popup.html"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["blocked.html", "blocked.js"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "content_scripts": [
+    {
+      "matches": ["http://localhost:3000/*", "http://safesend.com:3000/*"],
+      "js": ["bridge.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
